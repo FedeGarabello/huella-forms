@@ -2,13 +2,13 @@
 
 ## Opciones de Hosting Gratuito
 
-### 1. **Render.com** (Recomendado) ⭐
+### 1. **Railway.app** (Más Fácil - Recomendado) ⭐
 
 **Ventajas:**
-- ✅ Plan gratuito con 750 horas/mes
-- ✅ Soporte nativo para Laravel
-- ✅ Base de datos PostgreSQL gratuita
+- ✅ $5 de crédito mensual gratis
 - ✅ Deploy automático desde GitHub
+- ✅ No requiere Dockerfile
+- ✅ No se "duerme" como Render
 - ✅ SSL gratuito
 
 **Pasos para deploy:**
@@ -22,6 +22,49 @@
    git push -u origin main
    ```
 
+2. **Crea cuenta en Railway:**
+   - Ve a https://railway.app
+   - Regístrate con GitHub
+
+3. **Crea un nuevo proyecto:**
+   - Click en "New Project"
+   - Selecciona "Deploy from GitHub repo"
+   - Elige tu repositorio `huella-fee`
+
+4. **Railway detectará automáticamente que es Laravel:**
+   - Configurará PHP automáticamente
+   - Instalará dependencias con Composer
+
+5. **Configura Variables de Entorno:**
+   En la pestaña "Variables" agrega:
+   ```
+   APP_NAME=Huella Studios
+   APP_ENV=production
+   APP_DEBUG=false
+   LOG_CHANNEL=stderr
+   LOG_LEVEL=error
+   ```
+   - **APP_KEY:** Railway lo generará automáticamente, o puedes ejecutar `php artisan key:generate` localmente y copiar el valor
+
+6. **Deploy:**
+   - Railway hará el deploy automáticamente
+   - Tu app estará disponible en una URL tipo: `https://huella-fee-production.up.railway.app`
+   - Puedes agregar un dominio personalizado gratis
+
+---
+
+## 2. **Render.com** (Alternativa con Docker)
+
+**Ventajas:**
+- ✅ Plan gratuito con 750 horas/mes
+- ✅ Deploy automático desde GitHub
+- ✅ SSL gratuito
+- ⚠️ Se "duerme" después de 15 min de inactividad
+
+**Pasos para deploy:**
+
+1. **Sube tu código a GitHub** (igual que arriba)
+
 2. **Crea cuenta en Render:**
    - Ve a https://render.com
    - Regístrate con GitHub
@@ -29,11 +72,8 @@
 3. **Crea un nuevo Web Service:**
    - Click en "New +" → "Web Service"
    - Conecta tu repositorio de GitHub
-   - Configura:
-     - **Name:** `huella-fee`
-     - **Environment:** `PHP`
-     - **Build Command:** `composer install --no-dev --optimize-autoloader && php artisan key:generate --force`
-     - **Start Command:** `php artisan serve --host=0.0.0.0 --port=$PORT`
+   - Render detectará automáticamente el `Dockerfile`
+   - Si no lo detecta, selecciona "Docker" como environment
 
 4. **Configura Variables de Entorno:**
    En la sección "Environment" agrega:
@@ -41,7 +81,6 @@
    APP_NAME=Huella Studios
    APP_ENV=production
    APP_DEBUG=false
-   APP_KEY=(se genera automáticamente)
    LOG_CHANNEL=stderr
    LOG_LEVEL=error
    ```
@@ -53,22 +92,6 @@
 
 ---
 
-### 2. **Railway.app**
-
-**Ventajas:**
-- ✅ $5 de crédito mensual gratis
-- ✅ Deploy muy simple
-- ✅ Base de datos incluida
-
-**Pasos:**
-
-1. Ve a https://railway.app
-2. Conecta tu GitHub
-3. Click en "New Project" → "Deploy from GitHub repo"
-4. Selecciona tu repositorio
-5. Railway detectará automáticamente que es Laravel
-6. Agrega variables de entorno en "Variables"
-7. ¡Listo! Tu app estará en una URL tipo: `https://huella-fee.up.railway.app`
 
 ---
 
